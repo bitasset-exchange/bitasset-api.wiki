@@ -396,3 +396,66 @@ GET /v1/cash/accounts/order/get
 * timestamp：时间戳
 * orderType:1(限价)3(市价)
 
+### 批量获取订单
+
+#### 请求
+
+POST 1/cash/accounts/orders/get
+
+##### URL参数
+
+* API 访问密钥【apiAccessKey】：您申请的 APIKEY 中的AccessKey。
+* 时间戳【apiTimeStamp】：用户当前时间戳，确保请求与服务器的时间在30s内
+* 签名【apiSign】：签名计算得出的值，用于确保签名有效和未被篡改。
+
+##### Body参数 List<String> orderList
+
+* 是一个订单id集合  ---- 直接传  ["1532446623381025"] 类似这种即可
+
+#### 响应
+
+{
+    "code": 0,
+    "data": [
+        {
+            "canceledQuantity": 0E-18,
+            "clientOrderId": "0bf9b194-1003-4849-88ab-187fc5435c0d",
+            "contractId": 1,
+            "filledCurrency": 0E-18,
+            "filledQuantity": 0E-18,
+            "makerFeeRatio": 0.001000000000000000,
+            "minimalQuantity": 0E-18,
+            "orderType": 1,
+            "price": 1.100000000000000000,
+            "quantity": 0.200000000000000000,
+            "side": 1,
+            "status": 0,
+            "stopCondition": 0,
+            "stopPrice": 0E-18,
+            "takerFeeRatio": 0.002000000000000000,
+            "timeInForce": 1,
+            "timestamp": 1532482918468,
+            "userId": 10086,
+            "uuid": "1532446623381025"
+        }
+    ],
+    "msg": "success"
+}
+
+* filledCurrency：已成交金额
+* filledQuantity：已成交数量
+* canceledQuantity：撤单数量
+* contractId：交易对id
+* takerFeeRatio：Taker手续费率
+* makerFeeRatio：Maker手续费率
+* timeInForce：1(GTC成交),2(IOC成交)，默认前者
+* price：下单价格
+* quantity：下单数量
+* side：buy:1 sell:-1
+* status：交易状态：0-未成交，1-部分成交，2-全部成交，3-撤单
+* timestamp：
+* uuid：即orderId,委托单id
+* userId：用户id
+* timestamp：时间戳
+* orderType:1(限价)3(市价)
+
